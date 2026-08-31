@@ -1,133 +1,351 @@
-🐍 Neon Snake
-A polished, single‑file HTML5 Snake game with smooth 60 fps gameplay, procedural sound effects, particle bursts, and unique power‑ups. No dependencies – just open and play.
+# 🐍 Neon Snake
 
-✨ Features
-Fluid 60 fps rendering with a clean, dark neon aesthetic.
+<p align="center">
+  <strong>A modern, polished Snake game built with pure HTML5, CSS & JavaScript.</strong>
+  <br>
+  No frameworks. No dependencies. No build process.
+</p>
 
-Procedural sound effects (Web Audio) for eating, power‑ups, movement, and game over.
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-Game-orange?style=for-the-badge&logo=html5" alt="HTML5">
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-yellow?style=for-the-badge&logo=javascript" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Canvas-2D-blue?style=for-the-badge" alt="Canvas">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+</p>
 
-Particle system that erupts on food collection and death.
+---
 
-Power‑up system – golden star fruits that grant +3 points and a satisfying visual/sound reward.
+## 🎮 About
 
-Dynamic difficulty – the snake speeds up as your score grows.
+**Neon Snake** is a modern take on the classic Snake game, designed to feel responsive, polished and satisfying while remaining incredibly lightweight.
 
-High‑score persistence using localStorage.
+The entire game lives inside a **single HTML file**. There are no external libraries, frameworks, assets or build tools required.
 
-Responsive design – plays great on desktop, tablet, and mobile.
+Just open the file and play.
 
-Touch controls with on‑screen directional buttons.
+The game combines classic Snake mechanics with:
 
-Pause / resume via Spacebar or on‑screen button.
+- ✨ Neon-style visuals
+- 💥 Particle effects
+- 🔊 Procedurally generated sound effects
+- ⭐ Special power-ups
+- 📈 Dynamic difficulty
+- 💾 Persistent high scores
+- 📱 Mobile touch controls
+- 🖥️ Responsive fullscreen gameplay
 
-Full‑screen support (browser‑dependent).
+---
 
-🎮 How to Play
-Start – Press any key, click/tap the canvas, or hit the Start Game button.
+## ✨ Features
 
-Control – Use the Arrow Keys or WASD to steer the snake.
+### 🐍 Classic Snake Gameplay
 
-Eat – Collect regular red fruits for +1 point.
+Guide the snake around the arena, collect food and grow as long as possible.
 
-Power‑up – Collect golden star fruits for +3 points (they appear every third meal).
+But be careful:
 
-Avoid – Walls and your own tail. Collision ends the game.
+> **Hit the wall or your own tail and the game is over.**
 
-Pause – Press Space or the Pause button (mobile).
+The snake becomes progressively faster as your score increases, making every additional point more challenging.
 
-Restart – After game over, click/tap to restart.
+### ⭐ Power-Ups
 
-🖥️ Installation & Running
-This is a single self‑contained HTML file. No build tools or servers are required.
+Every third food item can spawn a special **Golden Star**.
 
-Option 1 – Download and open locally
+| Food | Points | Effect |
+|------|:------:|--------|
+| 🍎 Regular Fruit | `+1` | Grow the snake |
+| ⭐ Golden Star | `+3` | Bonus points + special effects |
 
-Save the index.html file to your computer.
+Power-ups are accompanied by unique particles and sound effects.
 
-Double‑click it to open in your browser.
+### 💥 Particle Effects
 
-Option 2 – Run a local server (optional, for best performance)
+The game features a lightweight particle system for visual feedback.
 
-Using Python: python -m http.server then visit http://localhost:8000.
+Particles are generated when:
 
-Using Node.js: npx serve then open the provided URL.
+- 🍎 Food is collected
+- ⭐ A power-up is collected
+- 💀 The player dies
 
-🧠 Technical Architecture
-The game is built with vanilla JavaScript, Canvas 2D, and the Web Audio API.
+Particles have their own position, velocity, lifetime, decay and size, allowing effects to remain smooth without external assets.
 
-Game Loop
-RequestAnimationFrame drives a fixed‑time‑step update with interpolation.
+### 🔊 Procedural Audio
 
-The snake moves at a variable interval that shortens as the score increases (max speed at ~60ms).
+No audio files are required.
 
-Input is queued to prevent missed turns.
+All sound effects are generated at runtime using the **Web Audio API**.
 
-Sound Manager
-Uses an AudioContext to generate short, synthesized tones.
+| Event | Sound |
+|-------|-------|
+| Movement | Soft sine blip |
+| Food | Ascending tone |
+| Power-up | Two-tone harmonic sequence |
+| Game Over | Descending tone |
 
-eat – ascending sine sweep.
+This keeps the entire game completely self-contained.
 
-powerup – two‑tone harmonic sequence.
+### 📈 Dynamic Difficulty
 
-gameover – descending sawtooth.
+The game gets faster as your score increases.
 
-move – soft click‑like sine blip.
+```text
+Starting speed    → 160 ms
+Maximum speed     →  60 ms
+```
 
-All sounds are lightweight and require no external assets.
+The result is a simple difficulty curve:
 
-Particle System
-Each particle has position, velocity, lifetime, decay, size, color, and gravity.
+**Easy to learn → increasingly difficult → surprisingly addictive.**
 
-Emitted on food collection and death, with varying colours (red for regular, gold for power‑up, pink for death).
+### 💾 High Scores
 
-Particles are updated and rendered each frame with fading opacity.
+Your best score is stored locally using `localStorage`.
 
-State Management
-Clear states: ready, playing, paused, gameover, won.
+No account.
 
-The overlay UI adapts to each state.
+No server.
 
-Input Handling
-Keyboard: Arrow keys, WASD, Space.
+No database.
 
-Touch: on‑screen grid buttons (auto‑shown on touch devices).
+Your browser remembers your high score automatically.
 
-Canvas click/tap for start/resume.
+---
 
-🎨 Customization
-You can tweak various parameters directly inside the SnakeGame class.
+## 🕹️ Controls
 
-Variable	Description	Default
-gridSize	Number of cells per side	20
-baseInterval	Starting speed (ms per tick)	160
-minInterval	Maximum speed (ms per tick)	60
-foodColor	Colour of regular food	#ff6b6b
-goldenColor	Colour of power‑up food	#ffd93d
-Particle counts and speeds	Adjust inside emit() calls	varies
-To change the snake's appearance, modify the drawing code inside _draw().
+### Desktop
 
-📱 Responsive & Mobile
-The canvas maintains a 1:1 aspect ratio.
+| Action | Keyboard |
+|--------|----------|
+| Move Up | `↑` / `W` |
+| Move Down | `↓` / `S` |
+| Move Left | `←` / `A` |
+| Move Right | `→` / `D` |
+| Pause / Resume | `Space` |
+| Start | Any key / Click |
+| Restart | Click / Tap |
 
-On screens smaller than 600 px, the UI scales down and touch controls appear.
+### 📱 Mobile
 
-Touch buttons are large enough for thumbs and provide haptic‑like feedback.
+On touch devices, an on-screen directional controller automatically appears.
 
-The game is fully playable on iOS and Android.
+The game is designed to remain fully playable on smaller screens.
 
-🧪 Compatibility
-Works in all modern browsers (Chrome, Firefox, Safari, Edge).
+---
 
-Web Audio requires user interaction to start (handled automatically).
+## 🚀 Getting Started
 
-localStorage is used for high scores – if disabled, the game still runs (high score will not persist).
+There is **nothing to install**.
 
-📄 License
-This project is released under the MIT License – feel free to use, modify, and distribute.
+### Option 1 — Open directly
 
-🙌 Credits
-Created as a demonstration of a polished single‑file HTML game.
-Sound design uses the Web Audio API, visuals are drawn on Canvas.
+Download the repository and open:
 
-Enjoy the game! 🚀
+```text
+html-snake.html
+```
 
+in any modern web browser.
+
+That's it.
+
+### Option 2 — Clone the repository
+
+```bash
+git clone https://github.com/TrollingDEAD/html-snake.git
+cd html-snake
+```
+
+Then open `html-snake.html`.
+
+### Option 3 — Local web server
+
+For development, you can also run a simple local server:
+
+```bash
+python -m http.server
+```
+
+Then open:
+
+```text
+http://localhost:8000
+```
+
+---
+
+## 🧠 Technical Overview
+
+Neon Snake deliberately avoids frameworks and external dependencies.
+
+The game is implemented using:
+
+- **HTML5** — Application structure
+- **CSS3** — Interface and responsive layout
+- **Vanilla JavaScript** — Game logic
+- **Canvas 2D** — Rendering
+- **Web Audio API** — Procedural audio
+- **localStorage** — High-score persistence
+
+### Game Loop
+
+Rendering is driven by `requestAnimationFrame()`.
+
+The game uses a fixed movement interval while rendering independently, allowing visual effects and particles to remain smooth even when the snake's movement speed changes.
+
+```text
+Input
+  ↓
+Game State
+  ↓
+Fixed Movement Update
+  ↓
+Collision Detection
+  ↓
+Game Logic
+  ↓
+Canvas Rendering
+  ↓
+Particles & Effects
+```
+
+### Game States
+
+The game maintains several explicit states:
+
+```text
+READY
+  ↓
+PLAYING ←→ PAUSED
+  ↓
+GAME OVER
+  ↓
+RESTART
+```
+
+A separate `WON` state is also available for future gameplay extensions.
+
+---
+
+## 🎨 Customization
+
+Most gameplay parameters can be adjusted directly inside the `SnakeGame` implementation.
+
+| Parameter | Description | Default |
+|-----------|-------------|:-------:|
+| `gridSize` | Grid size | `20` |
+| `baseInterval` | Starting movement interval | `160ms` |
+| `minInterval` | Maximum speed | `60ms` |
+| `foodColor` | Regular food color | `#ff6b6b` |
+| `goldenColor` | Power-up color | `#ffd93d` |
+
+Particle behaviour can also be customized through the particle emission and update logic.
+
+Want a different snake design?
+
+The snake rendering can be modified directly inside the Canvas drawing code.
+
+---
+
+## 📱 Browser Compatibility
+
+Neon Snake is designed for modern browsers supporting:
+
+- HTML5 Canvas
+- ES6+ JavaScript
+- Web Audio API
+- localStorage
+- Touch Events
+
+Tested / intended to work with:
+
+- Chrome
+- Firefox
+- Microsoft Edge
+- Safari
+- Mobile browsers on Android and iOS
+
+If `localStorage` is unavailable, the game itself will continue to work — only high-score persistence will be affected.
+
+---
+
+## 📁 Project Structure
+
+The project intentionally keeps its structure extremely simple:
+
+```text
+html-snake/
+├── html-snake.html    # Complete game
+├── README.md          # Documentation
+└── LICENSE            # MIT License
+```
+
+No `node_modules`.
+
+No build directory.
+
+No dependency tree.
+
+No configuration hell.
+
+Just Snake. 🐍
+
+---
+
+## 🛠️ Roadmap
+
+Potential future improvements:
+
+- [ ] Additional power-ups
+- [ ] Multiple game modes
+- [ ] Difficulty selection
+- [ ] Custom themes
+- [ ] Leaderboard support
+- [ ] More particle effects
+- [ ] Additional sound effects
+- [ ] Improved accessibility
+- [ ] PWA support
+- [ ] Offline installation
+
+---
+
+## 🤝 Contributing
+
+Contributions, ideas and improvements are welcome.
+
+If you have an idea for a new feature or find a bug:
+
+1. Open an issue
+2. Describe the problem or idea
+3. Fork the repository
+4. Create a feature branch
+5. Submit a pull request
+
+Keep it simple and keep it fun. 🐍
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See [`LICENSE`](LICENSE) for the complete license text.
+
+---
+
+## 👤 Author
+
+Created by **TrollingDEAD**
+
+GitHub:  
+https://github.com/TrollingDEAD
+
+---
+
+<p align="center">
+  <strong>🐍 Eat. Grow. Survive.</strong>
+  <br>
+  <sub>How long can you keep the snake alive?</sub>
+</p>
